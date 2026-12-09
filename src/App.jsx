@@ -54,7 +54,10 @@ export default function App() {
       command.includes('namaste') ||
       command.includes('हेलो')
     ) {
-      await speak('Namaste! Main aapka voice assistant PC hoon.');
+        } else if (command.includes('time batao') || command.includes('kitne baje')) {
+      await speak('Abhi time hai ' + new Date().toLocaleTimeString('en-IN'));
+    } else if (command.includes('date batao') || command.includes('aaj ki date')) {
+      await speak('Aaj ki tareekh hai ' + new Date().toLocaleDateString('en-IN'));  await speak('Namaste! Main aapka voice assistant PC hoon.');
     } else if (command.includes('band ho jao')) {
       activeRef.current = false;
       await speak('PC listening band kar raha hai.');
