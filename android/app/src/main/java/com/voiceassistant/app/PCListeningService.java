@@ -28,7 +28,7 @@ public class PCListeningService extends Service {
 
         Notification notification = new Notification.Builder(this, CHANNEL_ID)
             .setContentTitle("PC Voice Assistant")
-            .setContentText("Background service active")
+            .setContentText("PC service active")
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
             .setOngoing(true)
             .build();
