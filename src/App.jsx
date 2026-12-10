@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { SpeechRecognition } from '@capacitor-community/speech-recognition';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import './App.css';
-
+const PCService = registerPlugin('PCService');
 export default function App() {
   const [listening, setListening] = useState(false);
   const [online, setOnline] = useState(navigator.onLine);
@@ -72,9 +72,8 @@ export default function App() {
       );
     }
   };
-
   const startListening = async () => {
-    if (activeRef.current) return;
+  if (activeRef.current) return;
 
     if (!Capacitor.isNativePlatform()) {
       await speak('PC ko Android app mein chalao.');
@@ -88,7 +87,7 @@ export default function App() {
         await speak('Microphone permission allow karo.');
         return;
       }
-
+      await PCService.start();
       activeRef.current = true;
       setListening(true);
       setMessage('PC sun raha hai...');
@@ -124,12 +123,13 @@ export default function App() {
       setMessage('Voice recognition start nahi hua.');
     } finally {
       activeRef.current = false;
+     await PCService.stop();
       setListening(false);
     }
   };
 
   const stopListening = async () => {
-    activeRef.current = false;
+   activeRef.current = false;
     setListening(false);
 
     try {
