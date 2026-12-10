@@ -129,7 +129,8 @@ export default function App() {
   };
 
   const stopListening = async () => {
-   activeRef.current = false;
+    activeRef.current = false;
+    await PCService.stop();
     setListening(false);
 
     try {
